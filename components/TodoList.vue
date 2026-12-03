@@ -1,14 +1,14 @@
 <template>
   <div>
     <form @submit.prevent="addTodo" class="mb-4">
-      <input v-model="newTodo" placeholder="Add todo" class="border p-2 mr-2" />
-      <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded">Add</button>
+      <input v-model="newTodo" placeholder="Add todo" class="mc-field mr-2" />
+      <button type="submit" class="mc-button bg-blue-500 text-white">Add</button>
     </form>
     <ul>
       <li v-for="todo in todos" :key="todo.id" class="flex items-center mb-2">
-        <input type="checkbox" :checked="todo.completed" @change="toggleTodo(todo.id)" class="mr-2" />
+        <input type="checkbox" :checked="todo.completed" @change="toggleTodo(todo.id)" class="mc-checkbox mr-2" />
         <span :class="{ 'line-through': todo.completed }">{{ todo.text }}</span>
-        <button @click="removeTodo(todo.id)" class="ml-auto bg-red-500 text-white px-2 py-1 rounded">Delete</button>
+        <button @click="removeTodo(todo.id)" class="mc-button ml-auto bg-red-500 text-white px-2 py-1 rounded">Delete</button>
       </li>
     </ul>
   </div>
